@@ -1,0 +1,28 @@
+<!doctype html><html lang=en><meta charset=utf-8><title>DreamWindows</title>
+<meta name=viewport content="width=device-width,initial-scale=1"><link rel=manifest href="app.webmanifest"><meta name=theme-color content="#10121e">
+<style>
+*{box-sizing:border-box}body{margin:0;background:black;color:#faf6ee;font:15px system-ui;overflow:hidden}
+main,canvas,#hit,#warm,iframe,#view{position:fixed;inset:0;width:100%;height:100%;border:none}
+#view,.tile{background-repeat:no-repeat;background-color:#182239}
+#hit{cursor:pointer}body.idle *{cursor:none!important}
+.idle aside,.sleep main,.sleep aside{display:none}
+aside{position:fixed;right:3vw;top:50%;transform:translateY(-50%);width:min(410px,94vw);max-height:92dvh;overflow:auto;background:#101423f2;backdrop-filter:blur(22px);border:1px solid #ffffff29;border-radius:24px;padding:23px;scrollbar-width:thin}
+header,nav,label,footer{display:flex;align-items:center;gap:7px;justify-content:space-between}
+h1{font:28px Georgia;margin:0}b{color:#ffd591}button,input,select{background:#ffffff0e;color:inherit;border:1px solid #ffffff20;border-radius:11px;font:inherit;padding:10px;min-width:0;accent-color:#ffda99}
+button,select{cursor:pointer}option{background:#151724}button:hover,button.on{background:#ffffff22}nav{margin:20px 0}nav button{flex:1;font-size:13px;border:none}
+button.on,#full{color:#191726;background:#ffdaa0}
+#tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;max-height:40dvh;overflow:auto;scrollbar-width:thin;padding:3px}
+.tile{height:81px;padding:0;overflow:hidden;display:flex;align-items:end}.tile span{width:100%;font-size:12px;background:linear-gradient(transparent,#050611ed);padding:20px 0 7px}.tile.on{outline:2px solid #ffda99;color:white}
+label,footer{margin-top:17px}input,select{width:54%}input[type=url]{flex:1}small{color:#bbbfd2;display:block;margin-top:12px}footer button{flex:1}output{color:#ffd591}
+</style>
+<main><div id=view></div><div id=movie></div><canvas></canvas><div id=warm></div><div id=hit></div></main>
+<aside><header><h1><b>☾</b> DreamWindows</h1><button id=closeMenu aria-label=Hide>✕</button></header>
+<nav></nav>
+<section><div id=tiles></div><label><input type=url id=outside placeholder="YouTube scenery URL"><button id=play>Show</button></label><small>Choose a landscape to return from video.</small></section>
+<section hidden><label>Frame<select id=frame></select></label><label>Curtains<select id=drape></select></label><label>Companion<select id=pet></select></label><label>Size<input type=range id=size min=40 max=220></label><label>Position<input type=range id=pos value=72></label></section>
+<section hidden><label>Glass & air<select id=fx></select></label><label>Motion<input type=checkbox id=motion checked></label><label>Blue light filter<input type=range id=heat value=0></label><label>Brightness<input type=range id=light value=100 min=5></label><label>Blackout in<input type=number min=1 value=30 id=minutes>min</label><footer><button id=timer>Start timer</button><output id=count></output></footer><small>Tap the black screen to wake.</small></section>
+<section hidden><label>Ambience<select id=sound></select></label><label>Volume<input type=range id=volume value=30></label><label><input type=url id=music placeholder="YouTube music URL"><button id=listen>Open ↗</button></label><small>Start music in the YouTube tab, then return here. Blackout controls this screen only.</small></section>
+<footer><button id=full>⛶ Full screen</button><button id=hide>Hide controls</button></footer>
+<small>Tap the window for controls · Hides after 5s</small><output id=msg></output></aside>
+<script src=app.js></script><script src=render.js></script></html>
+
