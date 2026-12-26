@@ -34,3 +34,8 @@ Open `index.html` in a current version of Chrome, Edge, Firefox or Safari. There
 - YouTube may refuse to play inside the window when the app is opened directly from disk.
 
 GitHub: https://github.com/akgrim/DreamWindows
+
+## Windows launcher artwork
+
+The Windows icon is `branding/app.ico`. Keep the same artwork in launcher and installer builds.
+In the Projects workspace, run `debug\build-launcher.cmd` to rebuild `DreamWindows.exe` and `debug\health-check.cmd` to check icon resources and the project. The builder tests the launch target before replacing the EXE.

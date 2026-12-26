@@ -2,6 +2,14 @@
 
 All notable changes to **DreamWindows** are documented here using [Keep a Changelog](https://keepachangelog.com/) format.
 
+## [Unreleased] - 2026-12-23
+
+### Changed
+- The Windows launcher uses the project artwork from `branding/app.ico`.
+
+### Verified
+- The launch target passed `--check`. All embedded icon sizes matched the ICO.
+
 ## [v2.0.0] - 2026-12-22
 ### Added
 - Ten animated scenes drawn live with WebGL 2: Moonlit Tide, Aurora Lake, Misty Pines, Above the Clouds, Winter Cabin, Midnight City, Blue Reef, Lantern Lake, Firefly Meadow, Stardust Dunes.
